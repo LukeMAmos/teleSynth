@@ -22,6 +22,7 @@ set(ICON "${CMAKE_CURRENT_SOURCE_DIR}/Assets/teleSynthICON-iOS-Dark-1024x1024@1x
 juce_add_plugin(teleSynth
 	COMPANY_NAME                "Luke Amos"
     BUNDLE_ID                   com.lukeamos.teleSynth
+    BUILD_VERSION		2
     IS_SYNTH                    TRUE 
     NEEDS_MIDI_INPUT            TRUE
     NEEDS_MIDI_OUTPUT           FALSE

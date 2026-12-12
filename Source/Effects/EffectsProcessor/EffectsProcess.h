@@ -1,6 +1,7 @@
 #pragma once
 #include <JuceHeader.h>
 #include "Filter/BiquadFilter.h"
+#include "Reverb/Reverb.h"
 
 //Class for processing the synths built in effects
 //Effects, Reverb, Distortion, Biquad Filter
