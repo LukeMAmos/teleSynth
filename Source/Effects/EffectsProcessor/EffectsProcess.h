@@ -2,6 +2,7 @@
 #include <JuceHeader.h>
 #include "Filter/BiquadFilter.h"
 #include "Reverb/Reverb.h"
+#include "Distortion/Distortion.h"
 
 //Class for processing the synths built in effects
 //Effects, Reverb, Distortion, Biquad Filter
@@ -20,6 +21,6 @@ private:
     //Effects Objects
     juce::Reverb reverb;
     BiquadFilter biquadFilters[2]; 
-    
+    hardClipping hardClipping;
     
 };

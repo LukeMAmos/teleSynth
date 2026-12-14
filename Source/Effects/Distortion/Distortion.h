@@ -1,5 +1,5 @@
 #pragma once
-#include <Juce.h>
+#include <JuceHeader.h>
 
 
 //Take the signal input plus a gain value multiple signal by gain value and then clip the signal at 1.0f and
