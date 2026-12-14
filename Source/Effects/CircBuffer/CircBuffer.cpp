@@ -6,15 +6,15 @@ void CircBuffer::prepare(float sampleRate, float maxDelaySeconds){
     maxDelayS = maxDelaySeconds;
     int nSamples = int(sampleRate * maxDelaySeconds);
     
-    samples = new float[unsigned(nSamples)];
-    
+    samples.assign(size_t(nSamples) , 0.0f);
     this->sampleRate = sampleRate;
     
+    writePos = 0;
 }
 
 void CircBuffer::input(float input){
     
-    samples[writePos] = input;
+    samples[size_t(writePos)] = input;
     writePos++;
     
     
@@ -23,9 +23,9 @@ void CircBuffer::input(float input){
 float CircBuffer::getSample(float delaySeconds){
     
     //truncate to lower sample
-    int dSamples = int(delaySeconds * sampleRate);
+    int dSamples = juce::roundToInt(delaySeconds * sampleRate);
     
-    float sample = samples[writePos - dSamples];
+    float sample = samples[size_t(writePos - dSamples)];
     
     return sample;
 }

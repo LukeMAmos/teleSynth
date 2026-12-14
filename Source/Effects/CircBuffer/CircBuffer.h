@@ -17,7 +17,7 @@ private:
     
     float sampleRate = 0.0f; 
     float maxDelayS = 0.0f;
-    float* samples = nullptr; 
+    std::vector<float> samples;
     
     int writePos = 0; 
     
