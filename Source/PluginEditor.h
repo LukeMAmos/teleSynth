@@ -8,6 +8,8 @@
 #include "UI/WaveformViewer/WaveformViewer.h"
 #include "UI/WavetableEditor/WaveEditor.h"
 #include "UI/Sliders/SliderLinear.h"
+#include "UI/Buttons/DistortionButton.h"
+#include "UI/Buttons/ReverbButton.h"
 
 //Forward declaration
 class teleSynthAudioProcessorEditor;
@@ -24,6 +26,9 @@ public:
         addAndMakeVisible(draggableZone);
         addAndMakeVisible(waveformViewer);
         addAndMakeVisible(linearSlider);
+        
+        addAndMakeVisible(distButton);
+        addAndMakeVisible(revButton); 
         
         draggableZone.setStartFunction(audioProcessor.getSynthStartNote());
         draggableZone.setMoveFunction(audioProcessor.getSynthMoveNote());
@@ -72,6 +77,9 @@ private:
     DraggableZone draggableZone;
     LinearSlider linearSlider; //Slider used to control effects
     WaveformViewer waveformViewer;
+    
+    DistortionButton distButton;
+    ReverbButton revButton;
     
     
 };

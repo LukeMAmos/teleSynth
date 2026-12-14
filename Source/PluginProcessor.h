@@ -61,8 +61,8 @@ public:
     WaveFIFO& getWaveFifo() {return waveFifo;}
     
     //get synth
+    SliderSynthesiser& getSliderSynthesiser();
     
-    SliderSynthesiser& getSliderSynthesiser(); 
 private:
     
     SliderSynthesiser sliderSynthesiser;
