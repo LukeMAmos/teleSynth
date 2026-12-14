@@ -20,5 +20,5 @@ private:
     std::vector<float> samples;
     
     int writePos = 0; 
-    
+    int nSamples = 0; 
 };

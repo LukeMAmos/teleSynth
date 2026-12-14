@@ -19,7 +19,7 @@ public:
 private:
     
     //Effects Objects
-    juce::Reverb reverb;
+    SchroderReverb reverb[2]; 
     BiquadFilter biquadFilters[2]; 
     hardClipping hardClipping;
     

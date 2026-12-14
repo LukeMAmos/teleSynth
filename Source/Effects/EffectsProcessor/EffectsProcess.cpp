@@ -12,10 +12,12 @@ void EffectsProcessor::processEffects(juce::AudioBuffer<float>& buffer){
         for(int s = 0; s < buffer.getNumSamples() ; s++){
             
             //Process biquad filter and then set sample
-            float out = hardClipping.process(buffer.getSample(ch, s));
+            float out = buffer.getSample(ch, s);
+            out = hardClipping.process(out);
+            out = reverb[ch].process(out); 
             out = biquadFilters[ch].process(out);
            
-                                                  
+        
             buffer.setSample(ch, s, out);
         }
     }
@@ -23,10 +25,13 @@ void EffectsProcessor::processEffects(juce::AudioBuffer<float>& buffer){
 
 void EffectsProcessor::prepare(double sampleRateIn){
     
-    reverb.setSampleRate(sampleRateIn);
+    for(auto &r : reverb)
+        r.prepare((float)sampleRateIn);
+    
     for(auto& filter : biquadFilters)
         filter.prepare(sampleRateIn);
     
+    hardClipping.prepare(0.8f);
 }
 
 

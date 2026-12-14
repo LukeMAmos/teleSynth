@@ -22,6 +22,7 @@ float hardClipping::process(float input){
     }
     
     //Bring the level back to original input level
-    input = input / gainVal; 
+    float output = input / gainVal;
     
+    return output;
 }

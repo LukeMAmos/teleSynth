@@ -19,6 +19,9 @@ public:
     //set the function to call on waveComplete
     void setWaveComplete(std::function<void(const std::array<float, SynthRange::wavetableSamples>&)>);
     
+    void dcNormalise();
+    
+    void peakNormalise(); 
 private:
     
     //Drawing path

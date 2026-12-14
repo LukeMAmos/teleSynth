@@ -95,12 +95,17 @@ void WaveEditor::mouseUp   (const juce::MouseEvent& event){
         for(int n = curSample ; n < SynthRange::wavetableSamples ; n++){
             
             float t = (samplePos(n) - lastPos) / (targetPos - lastPos);
-            waveSamples[(size_t)n] = lastSample * (1.0f - t); 
+            float v = lastSample * (1.0f - t);
+            waveSamples[(size_t)n] = v;
         }
     }
     
     //Reset the sampele incrementer
     curSample = 0;
+    
+    //Before calling wave complete we need to DC normalise the samples so that there is no DC offset and then peak normalise to keep the values inside a max of 1.0f to -1.0f range
+    dcNormalise();
+    peakNormalise();
     
     //Need wrap the data points and pass them through to be analysed by the mipmapping
     //We have waveSamples which are the samples we need to pass now we need a std function to call
@@ -146,5 +151,41 @@ void WaveEditor::setWaveComplete(std::function<void(const std::array<float, Synt
 float WaveEditor::samplePos(int n) const {
     
     return drawingBounds.getX() + n * xIncrement;
+    
+}
+
+void WaveEditor::dcNormalise(){
+    
+    //take the mean from the total DC Offset and remove the mean from each of the samples
+    float mean = 0.0f;
+    
+    for(float sample : waveSamples){
+        
+        mean += sample;
+    }
+    
+    mean = mean / (float)waveSamples.size();
+    
+    for(float& sample : waveSamples){
+        
+        sample -= mean;
+    }
+    
+}
+
+void WaveEditor::peakNormalise(){
+    
+    //find the peak and then perform y[n] = x[n] / max(x[n])
+    float peak = 0.0f;
+    for(float sample: waveSamples)
+        peak = std::max(peak , std::abs(sample));
+    
+    if(peak > 0.0f ){
+        
+        for(float& sample : waveSamples){
+            
+            sample /= peak;
+        }
+    }
     
 }
